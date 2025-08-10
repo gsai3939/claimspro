@@ -1,0 +1,27 @@
+<section class="detail-page" *ngIf="claim$ | async as claim; else notfound">
+  <h2>Claim #{{ claim.id }}</h2>
+
+  <div class="grid">
+    <div><strong>Policy #:</strong> {{ claim.policyNumber }}</div>
+    <div><strong>Claimant:</strong> {{ claim.claimantName }}</div>
+    <div><strong>Type:</strong> {{ claim.type }}</div>
+    <div><strong>Status:</strong> {{ claim.status }}</div>
+    <div><strong>Amount:</strong> {{ claim.amount | currency:'USD' }}</div>
+    <div><strong>Risk Score:</strong> {{ claim.riskScore }}</div>
+    <div><strong>Incident:</strong> {{ claim.incidentDate | date:'MMM d, y' }}</div>
+    <div><strong>Updated:</strong> {{ claim.updatedAt | date:'MMM d, y' }}</div>
+    <div class="wide"><strong>Tags:</strong> {{ claim.tags.join(', ') }}</div>
+  </div>
+
+  <div class="actions">
+    <a routerLink="/claims" class="btn">← Back</a>
+    <a [routerLink]="['/claims', claim.id, 'edit']" class="btn">Edit</a>
+  </div>
+</section>
+
+<ng-template #notfound>
+  <section class="detail-page">
+    <p>Claim not found.</p>
+    <a routerLink="/claims" class="btn">← Back to list</a>
+  </section>
+</ng-template>

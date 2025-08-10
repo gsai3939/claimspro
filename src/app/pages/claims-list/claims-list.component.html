@@ -1,0 +1,88 @@
+<section class="claims-page">
+  <!-- Header row with title | stats | new button -->
+  <header class="head">
+    <h2>Claims</h2>
+
+    <!-- 👇 Stats placed in the middle -->
+    <app-stats-bar class="stats"></app-stats-bar>
+
+    <div class="actions">
+      <a routerLink="/claims/new" class="btn primary">+ New Claim</a>
+    </div>
+  </header>
+
+  <!-- Filters -->
+  <form [formGroup]="form" class="filters" (submit)="$event.preventDefault()">
+    <input formControlName="q" type="text" placeholder="Search by policy, claimant, tag…" />
+    <select formControlName="status"><option *ngFor="let s of statuses" [value]="s">{{ s }}</option></select>
+    <select formControlName="type"><option *ngFor="let t of types" [value]="t">{{ t }}</option></select>
+    <label class="date"><span>From</span><input formControlName="from" type="date" /></label>
+    <label class="date"><span>To</span><input formControlName="to" type="date" /></label>
+    <select formControlName="size" class="size">
+      <option [value]="10">10 / page</option>
+      <option [value]="20">20 / page</option>
+      <option [value]="50">50 / page</option>
+    </select>
+    <button type="button" class="btn ghost" (click)="clearFilters()">Clear</button>
+  </form>
+
+  <!-- Table -->
+  <div class="table-wrap" *ngIf="total; else empty">
+    <table class="claims-table">
+      <thead>
+        <tr>
+          <th (click)="setSort('id')">ID <span class="sort">{{ sortIcon('id') }}</span></th>
+          <th (click)="setSort('policyNumber')">Policy # <span class="sort">{{ sortIcon('policyNumber') }}</span></th>
+          <th (click)="setSort('claimantName')">Claimant <span class="sort">{{ sortIcon('claimantName') }}</span></th>
+          <th (click)="setSort('type')">Type <span class="sort">{{ sortIcon('type') }}</span></th>
+          <th (click)="setSort('status')">Status <span class="sort">{{ sortIcon('status') }}</span></th>
+          <th class="num" (click)="setSort('amount')">Amount <span class="sort">{{ sortIcon('amount') }}</span></th>
+          <th (click)="setSort('incidentDate')">Incident <span class="sort">{{ sortIcon('incidentDate') }}</span></th>
+          <th (click)="setSort('updatedAt')">Updated <span class="sort">{{ sortIcon('updatedAt') }}</span></th>
+          <th class="center">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let c of page; trackBy: trackById">
+          <td>#{{ c.id }}</td>
+          <td><a [routerLink]="['/claims', c.id]">{{ c.policyNumber }}</a></td>
+          <td>{{ c.claimantName }}</td>
+          <td>{{ c.type }}</td>
+          <td>
+            <span class="badge" [class.open]="c.status==='OPEN'"
+                                [class.review]="c.status==='REVIEW'"
+                                [class.approved]="c.status==='APPROVED'"
+                                [class.rejected]="c.status==='REJECTED'"
+                                [class.closed]="c.status==='CLOSED'">
+              {{ c.status }}
+            </span>
+          </td>
+          <td class="num">{{ c.amount | currency:'USD':'symbol':'1.0-2' }}</td>
+          <td>{{ c.incidentDate | date:'MMM d, y' }}</td>
+          <td>{{ c.updatedAt | date:'MMM d, y' }}</td>
+          <td class="center">
+            <a [routerLink]="['/claims', c.id]" class="icon">👁</a>
+            <a [routerLink]="['/claims', c.id, 'edit']" class="icon">✏️</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  <footer class="pager" *ngIf="totalPages > 1">
+    <button class="btn ghost" (click)="goToPage(pageIndex-1)" [disabled]="pageIndex===0">Prev</button>
+    <ng-container *ngFor="let ix of pages">
+      <button class="btn page" [class.active]="ix===pageIndex" (click)="goToPage(ix)">{{ ix + 1 }}</button>
+    </ng-container>
+    <button class="btn ghost" (click)="goToPage(pageIndex+1)" [disabled]="pageIndex===totalPages-1">Next</button>
+    <span class="meta">{{ startRow }}–{{ endRow }} of {{ total }}</span>
+  </footer>
+
+  <ng-template #empty>
+    <div class="empty">
+      <p>No claims found. Try adjusting filters or add a new claim.</p>
+      <a routerLink="/claims/new" class="btn primary">+ New Claim</a>
+    </div>
+  </ng-template>
+</section>

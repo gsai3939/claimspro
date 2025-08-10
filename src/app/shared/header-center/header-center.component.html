@@ -1,0 +1,9 @@
+<div class="center-card" *ngIf="counts$ | async as c">
+  <div class="chip total"><span>Total</span><strong>{{ c.total }}</strong></div>
+  <div class="chip open"><span>Open</span><strong>{{ c.open }}</strong></div>
+  <div class="chip review"><span>Review</span><strong>{{ c.review }}</strong></div>
+  <div class="chip approved"><span>Approved</span><strong>{{ c.approved }}</strong></div>
+  <div class="chip rejected"><span>Rejected</span><strong>{{ c.rejected }}</strong></div>
+  <div class="chip closed"><span>Closed</span><strong>{{ c.closed }}</strong></div>
+  <div class="chip amount"><span>Pending</span><strong>{{ c.pendingAmount | currency:'USD':'symbol' }}</strong></div>
+</div>

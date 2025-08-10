@@ -1,0 +1,18 @@
+<nav class="nav" aria-label="Main">
+  <button class="hamburger" type="button"
+          (click)="toggle()"
+          aria-label="Toggle navigation"
+          [attr.aria-expanded]="open">
+    <span></span><span></span><span></span>
+  </button>
+
+  <ul [class.open]="open">
+    <li *ngFor="let link of links">
+      <a [routerLink]="link.to"
+         routerLinkActive="active"
+         (click)="close()">
+        {{ link.label }}
+      </a>
+    </li>
+  </ul>
+</nav>

@@ -1,0 +1,34 @@
+.stats-card {
+  display: flex; flex-wrap: wrap; gap: .4rem;
+  padding: .35rem .55rem; border-radius: .75rem;
+  background: linear-gradient(180deg, rgba(148,163,184,.10), rgba(148,163,184,.04));
+  border: 1px solid rgba(255,255,255,.10);
+  box-shadow: 0 8px 24px rgba(0,0,0,.28);
+  min-height: 40px;
+}
+
+.chip {
+  display: inline-flex; align-items: center; gap: .4rem;
+  padding: .22rem .5rem;
+  border-radius: 999px; font-size: .78rem;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.05);
+  color: #e5e7eb;
+  white-space: nowrap;
+}
+.chip span { opacity: .85; }
+.chip strong { font-weight: 600; letter-spacing: .02em; }
+
+/* Colors that pop on your dark theme */
+.chip.open     { background:#eff6ff22; border-color:#93c5fd66; color:#bfdbfe; }
+.chip.review   { background:#fff7ed22; border-color:#fdba7466; color:#fed7aa; }
+.chip.approved { background:#ecfdf522; border-color:#6ee7b766; color:#a7f3d0; }
+.chip.rejected { background:#fef2f222; border-color:#fca5a566; color:#fecaca; }
+.chip.closed   { background:#f1f5f922; border-color:#cbd5e166; color:#cbd5e1; }
+.chip.total    { background:#e9d5ff22; border-color:#c4b5fd66; color:#ddd6fe; }
+.chip.amount   { background:#dbeafe22; border-color:#93c5fd66; color:#dbeafe; }
+
+/* Collapse some chips on small screens to keep the header tidy */
+@media (max-width: 900px) {
+  .chip.total, .chip.amount { display: none; }
+}

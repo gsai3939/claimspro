@@ -1,0 +1,15 @@
+.detail-page { padding: 1rem; color: #e5e7eb; }
+h2 { margin-bottom: 0.75rem; }
+.grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.6rem; background: #0b1220cc; border: 1px solid #334155;
+  border-radius: 0.75rem; padding: 1rem;
+}
+.wide { grid-column: 1 / -1; }
+.actions { margin-top: 0.75rem; display: flex; gap: 0.5rem; }
+.btn {
+  display: inline-block; padding: 0.45rem 0.75rem;
+  border-radius: 0.5rem; border: 1px solid #334155;
+  background: #111827; color: #e5e7eb; text-decoration: none;
+}
+.btn:hover { background: #0f172a; }

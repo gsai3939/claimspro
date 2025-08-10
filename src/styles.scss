@@ -1,1 +1,25 @@
 /* You can add global styles to this file, and also import other style files */
+:root { --brand: #0ea5e9; }
+.nav { font-weight: 500; }
+
+
+.container {
+  padding: 24px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+h1 {
+  margin: 0 0 12px;
+  font-size: 28px;
+  color: var(--brand);
+}
+.nav {
+  display: flex; gap: 12px; margin: 12px 0 24px;
+  a { text-decoration: none; padding: 6px 10px; border-radius: 6px; }
+  a.active { background: var(--brand); color: white; }
+}
+
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { padding: 8px 10px; border-bottom: 1px solid #eee; }
+.btn { padding: 6px 10px; border: 1px solid #ddd; border-radius: 6px; }
